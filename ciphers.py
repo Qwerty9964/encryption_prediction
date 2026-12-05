@@ -15,22 +15,22 @@ def caesar_encrypt(text, shift):
 
 
     for letter in text_list:
+        letter_index = alphabet.index(letter)
 
-        try:
-            letter_index = alphabet.index(letter)
-            letter_index+=shift
-
-            letter = alphabet[letter_index]
-            encrypted_text_list.append(letter)
-
-        except IndexError:
-            letter_index = alphabet.index(letter)
+        if letter_index+shift>25:
             print(letter_index)
             letter_index+=(shift-26)
             print(letter_index)
-
+            
             letter = alphabet[letter_index]
             encrypted_text_list.append(letter)
+
+        else:
+            letter_index+=shift
+            
+            letter = alphabet[letter_index]
+            encrypted_text_list.append(letter)
+
 
         
     encrypted_text = ''.join(encrypted_text_list)
@@ -51,23 +51,26 @@ def caesar_decrypt(text, shift):
     for letter in text_list:
         letter_index = alphabet.index(letter)
 
-        try:
-            letter_index-=shift
-
-            letter = alphabet[letter_index]
-            decrypted_text_list.append(letter)
-        except IndexError:
+        if letter_index-shift<0:
             letter_index += (26-shift)
             letter = alphabet[letter_index]
             decrypted_text_list.append(letter)
 
-        
+        else:
+            letter_index-=shift
+            
+            letter = alphabet[letter_index]
+            decrypted_text_list.append(letter)
+  
     decrypted_text = ''.join(decrypted_text_list)
 
     return decrypted_text
 
 
 if __name__ == "__main__":
+
+    text=input("enter text")
+    shift = int(input("enter shift"))
 
     x= caesar_encrypt("wassapbruh",6)
     print(f"encrypted: {x}")

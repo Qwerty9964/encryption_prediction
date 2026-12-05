@@ -11,4 +11,5 @@ for text in texts:
     encrypted_text = c.caesar_encrypt(text, random.randint(1,25))
     caesar_ciphers.append(encrypted_text)
 
+
 print(caesar_ciphers)
